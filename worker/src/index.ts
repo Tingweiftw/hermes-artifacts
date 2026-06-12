@@ -180,7 +180,6 @@ async function serveGallery(env: Env): Promise<Response> {
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--tg-theme-bg-color,#0f0f1a);color:var(--tg-theme-text-color,#e0e0e0);padding:12px;min-height:100vh}
 h1{font-size:20px;margin-bottom:4px;color:var(--tg-theme-text-color,#fff)}
-.count{font-size:12px;color:var(--tg-theme-hint-color,#888);margin-bottom:12px}
 .card{background:var(--tg-theme-secondary-bg-color,#1a1a2e);border:1px solid var(--tg-theme-section-separator-color,#2a2a3e);border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer;transition:opacity .15s}
 .card:active{opacity:.6}
 .card-row{display:flex;align-items:center;justify-content:space-between}
@@ -202,7 +201,6 @@ h1{font-size:20px;margin-bottom:4px;color:var(--tg-theme-text-color,#fff)}
 .error{color:#dc2626;padding:40px;text-align:center}
 </style></head><body>
 <h1>Artifacts</h1>
-<div class="count" id="count"></div>
 <div id="gallery">
 <div id="list"></div>
 <div class="empty" id="empty">No artifacts yet.</div>
@@ -215,7 +213,6 @@ try{tg&&tg.ready();tg&&tg.expand()}catch(e){}
 var items = ${JSON.stringify(cards)};
 var list = document.getElementById('list');
 var empty = document.getElementById('empty');
-document.getElementById('count').textContent = items.length + ' total';
 if(items.length===0){empty.style.display='block';return}
 
 function show(id){
