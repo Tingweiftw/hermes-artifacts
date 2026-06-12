@@ -222,7 +222,7 @@ function show(id){
 		fetch(url,{headers:{'x-tg-initdata':tg.initData}})
 		.then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})
 		.then(function(html){
-			document.getElementById('content').innerHTML='<div style="text-align:left;margin-bottom:12px"><button onclick="location.href=\\'/artifacts/all\\'" style="background:var(--tg-theme-button-color,#0ea5e9);color:var(--tg-theme-button-text-color,#fff);border:none;border-radius:8px;padding:8px 16px;font-size:13px;cursor:pointer">\u2190 Back</button></div>'+html;
+			document.getElementById('content').innerHTML='<div style="position:fixed;top:0;left:0;right:0;z-index:100;background:#0f0f1ae0;backdrop-filter:blur(8px);padding:8px 12px;text-align:left"><button onclick="location.href=\'/artifacts/all\'" style="background:#1a1a2e;color:#888;border:1px solid #2a2a3e;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer">\u2190 Back</button></div><div style="margin-top:44px">'+html;
 			var sc=document.getElementById('content').querySelectorAll('script');
 			for(var i=0;i<sc.length;i++){var ns=document.createElement('script');if(sc[i].src)ns.src=sc[i].src;else ns.textContent=sc[i].textContent;sc[i].parentNode.replaceChild(ns,sc[i])}
 		})
