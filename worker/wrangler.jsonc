@@ -5,7 +5,7 @@
   "kv_namespaces": [
     {
       "binding": "artifact_store",
-      "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+      "id": "9a9bb1a50f974285ba3ebb48b372b6ed"
     }
   ]
 }
