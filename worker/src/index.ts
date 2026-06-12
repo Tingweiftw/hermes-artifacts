@@ -200,7 +200,6 @@ h1{font-size:20px;margin-bottom:4px;color:var(--tg-theme-text-color,#fff)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .error{color:#dc2626;padding:40px;text-align:center}
 </style></head><body>
-<h1>Gallery</h1>
 <div id="gallery">
 <div id="list"></div>
 <div class="empty" id="empty">No artifacts yet.</div>
