@@ -2,7 +2,7 @@
 
 > **🧰 Your own artifact delivery system.** Clone → fill `.env` → `python3 scripts/setup.py` → done. Serve interactive HTML widgets (charts, calculators, checklists) through Telegram with one-tap buttons.
 
-A Cloudflare Worker + Python scripts that let you build and send interactive HTML artifacts to Telegram chats. Works with Hermes Agent, Claude Code, or any bot.
+A Cloudflare Worker + Python scripts that let you build and send interactive HTML artifacts to Telegram chats. Works with Hermes Agent.
 
 ## Architecture
 
