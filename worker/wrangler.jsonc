@@ -1,0 +1,11 @@
+{
+  "name": "artifact-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-12",
+  "kv_namespaces": [
+    {
+      "binding": "artifact_store",
+      "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+    }
+  ]
+}

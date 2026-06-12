@@ -1,0 +1,12 @@
+# Environment (contains secrets — never commit)
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Wrangler local cache (Cloudflare build artifacts, state)
+.wrangler/
