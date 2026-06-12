@@ -183,8 +183,15 @@ h1{font-size:20px;margin-bottom:4px;color:var(--tg-theme-text-color,#fff)}
 .count{font-size:12px;color:var(--tg-theme-hint-color,#888);margin-bottom:12px}
 .card{background:var(--tg-theme-secondary-bg-color,#1a1a2e);border:1px solid var(--tg-theme-section-separator-color,#2a2a3e);border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer;transition:opacity .15s}
 .card:active{opacity:.6}
-.card-title{font-size:14px;font-weight:500;margin-bottom:4px;color:var(--tg-theme-text-color,#e0e0e0)}
+.card-row{display:flex;align-items:center;justify-content:space-between}
+.card-left{flex:1;min-width:0}
+.card-title{font-size:14px;font-weight:500;margin-bottom:4px;color:var(--tg-theme-text-color,#e0e0e0);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card-meta{font-size:12px;color:var(--tg-theme-hint-color,#888)}
+.copy-btn{flex-shrink:0;width:32px;height:32px;border:none;border-radius:8px;background:transparent;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-left:8px;transition:background .15s}
+.copy-btn:hover{background:var(--tg-theme-section-separator-color,#2a2a3e)}
+.copy-btn:active{opacity:.7}
+.copy-btn-disabled{opacity:.3;cursor:default}
+.copy-btn-disabled:hover{background:transparent}
 .badge{font-size:10px;padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:middle}
 .badge-pub{background:#16a34a20;color:#4ade80;border:1px solid #16a34a40}
 .badge-priv{background:#6366f120;color:#a5b4fc;border:1px solid #6366f140}
@@ -232,31 +239,33 @@ function show(id){
 for(var i=0;i<items.length;i++){
 	var c=items[i];
 	var card=document.createElement('div');card.className='card';
-	card.innerHTML='<div class="card-title">'+c.title+' <span class="badge badge-'+(c.pub?'pub':'priv')+'">'+(c.pub?'public':'private')+'</span></div><div class="card-meta">'+c.age+'</div>';
+	var urlBase = window.location.origin;
+	card.innerHTML='<div class="card-row"><div class="card-left"><div class="card-title">'+c.title+' <span class="badge badge-'+(c.pub?'pub':'priv')+'">'+(c.pub?'public':'private')+'</span></div><div class="card-meta">'+c.age+'</div></div><button class="copy-btn'+(c.pub?'':' copy-btn-disabled')+'" data-url="'+(c.pub?urlBase+'/api/artifact/'+c.id:'')+'">'+(c.pub?'📋':'🔒')+'</button></div>';
 	card.addEventListener('click',function(i){return function(){show(items[i].id)}}(i));
-	if(c.pub){
-		var url = window.location.origin+'/api/artifact/'+c.id;
-		card.addEventListener('contextmenu',function(i,u){return function(e){e.preventDefault();copyUrl(u,i)}}(i,url));
-	}
 	list.appendChild(card);
 }
-function copyUrl(url,i){
-	if(navigator.clipboard&&navigator.clipboard.writeText){
-		navigator.clipboard.writeText(url).then(function(){
-			var card=list.children[i];
-			card.style.transition='background .3s, box-shadow .3s';
-			card.style.background='#16a34a30';
-			card.style.boxShadow='0 0 20px #16a34a60';
-			setTimeout(function(){
-				card.style.background='';
-				card.style.boxShadow='';
-			},800);
-			showToast('Link copied: '+items[i].title);
-		}).catch(function(){window.prompt('Copy link:',url)});
-	}else{
-		window.prompt('Copy link:',url);
-	}
-}
+// Copy buttons — stop propagation so card click doesn't fire
+list.querySelectorAll('.copy-btn:not(.copy-btn-disabled)').forEach(function(btn){
+	btn.addEventListener('click',function(e){
+		e.stopPropagation();
+		var url=this.getAttribute('data-url');
+		var idx=Array.prototype.indexOf.call(list.children,this.closest('.card'));
+		if(navigator.clipboard&&navigator.clipboard.writeText){
+			navigator.clipboard.writeText(url).then(function(){
+				var card=list.children[idx];
+				card.style.transition='background .3s, box-shadow .3s';
+				card.style.background='#16a34a30';
+				card.style.boxShadow='0 0 20px #16a34a60';
+				setTimeout(function(){
+					card.style.background='';
+					card.style.boxShadow='';
+				},800);
+				var title=items[idx]?items[idx].title:'';
+				showToast('Link copied: '+title);
+			}).catch(function(){window.prompt('Copy link:',url)});
+		}else{window.prompt('Copy link:',url)}
+	});
+});
 function showToast(msg){
 	var t=document.createElement('div');
 	t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--tg-theme-button-color,#0ea5e9);color:var(--tg-theme-button-text-color,#fff);padding:10px 20px;border-radius:10px;font-size:13px;z-index:999;animation:fadeIn .2s;max-width:80%;text-align:center';
