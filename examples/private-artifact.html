@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>Private Artifact Example</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f0f1a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #e0e0e0;
+    }
+    .card {
+      background: #1a1a2e;
+      border: 1px solid #2a2a3e;
+      border-radius: 14px;
+      padding: 32px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+    .icon { font-size: 48px; margin-bottom: 16px; }
+    h1 { font-size: 20px; margin-bottom: 8px; color: #fff; }
+    p { font-size: 14px; color: #888; line-height: 1.6; margin-bottom: 4px; }
+    .badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #6366f120;
+      color: #a5b4fc;
+      border: 1px solid #6366f140;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🔒</div>
+    <h1>Private Artifact</h1>
+    <p>This artifact is only visible to you.</p>
+    <p>Only users who open it through the Telegram Mini App</p>
+    <p>will see its content. The HMAC-signed initData</p>
+    <p>verifies the request came from your bot.</p>
+    <span class="badge">● private</span>
+  </div>
+</body>
+</html>

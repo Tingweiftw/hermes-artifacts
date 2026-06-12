@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>Hermes Artifacts — Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background: #020617;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      color: white;
+    }
+    .container {
+      max-width: 480px;
+      width: 100%;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .pulse-dot {
+      width: 10px; height: 10px;
+      background: #22d3ee;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+    h1 { font-size: 16px; font-weight: 600; }
+    .subtitle { color: #94a3b8; font-size: 11px; margin-bottom: 16px; }
+    .diagram-container {
+      background: rgba(15,23,42,0.5);
+      border-radius: 12px;
+      border: 1px solid #1e293b;
+      padding: 12px;
+    }
+    svg { width: 100%; height: auto; display: block; }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .card {
+      background: rgba(15,23,42,0.5);
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+      padding: 10px;
+    }
+    .card-header { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .card-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .card-dot.cyan { background: #22d3ee; }
+    .card-dot.rose { background: #fb7185; }
+    .card-dot.amber { background: #fbbf24; }
+    .card h3 { font-size: 11px; font-weight: 600; }
+    .card ul { list-style: none; color: #64748b; font-size: 10px; }
+    .card li { margin-bottom: 3px; }
+    .footer { text-align: center; margin-top: 12px; color: #334155; font-size: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="pulse-dot"></div>
+      <h1>Hermes Artifacts</h1>
+    </div>
+    <p class="subtitle">Cloudflare Workers · KV · Telegram Mini App</p>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 440 540">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#475569" />
+          </marker>
+          <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+
+        <rect width="440" height="540" fill="url(#grid)" />
+
+        <!-- Edge boundary -->
+        <rect x="180" y="15" width="250" height="510" rx="10" fill="rgba(251,191,36,0.04)" stroke="#fbbf24" stroke-width="1" stroke-dasharray="6,3"/>
+        <text x="190" y="30" fill="#fbbf24" font-size="8" font-weight="600">Cloudflare Edge</text>
+
+        <!-- Box helper: w=120 h=42 -->
+        <!-- External: Telegram -->
+        <rect x="20" y="70" width="120" height="42" rx="6" fill="rgba(30,41,59,0.5)" stroke="#64748b" stroke-width="1.5"/>
+        <text x="80" y="89" fill="white" font-size="10" font-weight="600" text-anchor="middle">Telegram</text>
+        <text x="80" y="103" fill="#64748b" font-size="8" text-anchor="middle">Mini App + Bot</text>
+
+        <!-- External: Agent -->
+        <rect x="20" y="160" width="120" height="42" rx="6" fill="rgba(30,41,59,0.5)" stroke="#64748b" stroke-width="1.5"/>
+        <text x="80" y="179" fill="white" font-size="10" font-weight="600" text-anchor="middle">Agent</text>
+        <text x="80" y="193" fill="#64748b" font-size="8" text-anchor="middle">Hermes / Claude / curl</text>
+
+        <!-- External: Browser -->
+        <rect x="20" y="250" width="120" height="42" rx="6" fill="rgba(30,41,59,0.5)" stroke="#64748b" stroke-width="1.5"/>
+        <text x="80" y="269" fill="white" font-size="10" font-weight="600" text-anchor="middle">Browser</text>
+        <text x="80" y="283" fill="#64748b" font-size="8" text-anchor="middle">Public URLs</text>
+
+        <!-- Edge: Worker Runtime -->
+        <rect x="200" y="70" width="120" height="42" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="260" y="89" fill="white" font-size="10" font-weight="600" text-anchor="middle">Worker</text>
+        <text x="260" y="103" fill="#22d3ee" font-size="8" text-anchor="middle">TypeScript</text>
+
+        <!-- Edge: KV -->
+        <rect x="200" y="160" width="120" height="42" rx="6" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="260" y="179" fill="white" font-size="10" font-weight="600" text-anchor="middle">Workers KV</text>
+        <text x="260" y="193" fill="#64748b" font-size="8" text-anchor="middle">Global cache</text>
+
+        <!-- Edge: Gallery -->
+        <rect x="200" y="250" width="120" height="42" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="260" y="269" fill="white" font-size="10" font-weight="600" text-anchor="middle">Gallery</text>
+        <text x="260" y="283" fill="#64748b" font-size="8" text-anchor="middle">/artifacts/all</text>
+
+        <!-- Edge: Auth -->
+        <rect x="200" y="340" width="120" height="42" rx="6" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.5"/>
+        <text x="260" y="359" fill="white" font-size="10" font-weight="600" text-anchor="middle">Auth</text>
+        <text x="260" y="373" fill="#fb7185" font-size="8" text-anchor="middle">HMAC initData</text>
+
+        <!-- DevOps: Python scripts -->
+        <rect x="190" y="430" width="140" height="42" rx="6" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="260" y="449" fill="white" font-size="10" font-weight="600" text-anchor="middle">Python Scripts</text>
+        <text x="260" y="463" fill="#64748b" font-size="8" text-anchor="middle">send · post · setup</text>
+
+        <!-- DevOps: wrangler + config -->
+        <rect x="190" y="490" width="140" height="34" rx="6" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="260" y="510" fill="white" font-size="9" font-weight="600" text-anchor="middle">wrangler + kv config</text>
+
+        <!-- === ARROWS === -->
+        <!-- Mini App → Worker -->
+        <line x1="140" y1="91" x2="198" y2="91" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="169" y="85" fill="#64748b" font-size="7" text-anchor="middle">open</text>
+
+        <!-- Agent → Worker -->
+        <line x1="140" y1="181" x2="198" y2="181" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="169" y="175" fill="#64748b" font-size="7" text-anchor="middle">POST</text>
+
+        <!-- Browser → Gallery -->
+        <line x1="140" y1="271" x2="198" y2="271" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="169" y="265" fill="#64748b" font-size="7" text-anchor="middle">view</text>
+
+        <!-- Worker → KV (read/write) -->
+        <line x1="260" y1="112" x2="260" y2="158" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="272" y="138" fill="#64748b" font-size="7">get/put</text>
+
+        <!-- Worker → Gallery -->
+        <line x1="260" y1="202" x2="260" y2="248" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="272" y="228" fill="#64748b" font-size="7">render</text>
+
+        <!-- Gallery → Auth (dashed) -->
+        <line x1="260" y1="292" x2="260" y2="338" stroke="#fb7185" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arr)"/>
+        <text x="272" y="318" fill="#fb7185" font-size="7">guard</text>
+
+        <!-- Worker → DevOps -->
+        <path d="M 260 382 Q 260 410 260 428" fill="none" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="272" y="408" fill="#64748b" font-size="7">deploy</text>
+
+        <!-- === LEGEND === -->
+        <rect x="14" y="360" width="156" height="130" rx="6" fill="rgba(15,23,42,0.85)" stroke="#1e293b" stroke-width="1"/>
+        <text x="22" y="376" fill="white" font-size="9" font-weight="600">Legend</text>
+        <rect x="22" y="386" width="12" height="8" rx="2" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1"/>
+        <text x="40" y="393" fill="#64748b" font-size="7">Frontend / Gallery</text>
+        <rect x="22" y="398" width="12" height="8" rx="2" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1"/>
+        <text x="40" y="405" fill="#64748b" font-size="7">Database (KV)</text>
+        <rect x="22" y="410" width="12" height="8" rx="2" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1"/>
+        <text x="40" y="417" fill="#64748b" font-size="7">DevOps</text>
+        <rect x="22" y="422" width="12" height="8" rx="2" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1"/>
+        <text x="40" y="429" fill="#64748b" font-size="7">Security</text>
+        <rect x="22" y="434" width="12" height="8" rx="2" fill="rgba(30,41,59,0.5)" stroke="#64748b" stroke-width="1"/>
+        <text x="40" y="441" fill="#64748b" font-size="7">External System</text>
+        <line x1="22" y1="454" x2="34" y2="454" stroke="#fb7185" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="40" y="457" fill="#64748b" font-size="7">Auth flow</text>
+        <rect x="22" y="466" width="12" height="8" rx="2" fill="transparent" stroke="#fbbf24" stroke-width="1" stroke-dasharray="4,2"/>
+        <text x="40" y="473" fill="#64748b" font-size="7">Edge boundary</text>
+      </svg>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot cyan"></div>
+          <h3>Delivery</h3>
+        </div>
+        <ul>
+          <li>• Mini App (private + gallery)</li>
+          <li>• Direct URL (public)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot rose"></div>
+          <h3>Security</h3>
+        </div>
+        <ul>
+          <li>• Public: no auth</li>
+          <li>• Private: HMAC initData</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer">hermes-artifacts · github.com/Tingweiftw/hermes-artifacts</p>
+  </div>
+</body>
+</html>

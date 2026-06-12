@@ -15,7 +15,7 @@ Usage:
   # Fill in TELEGRAM_BOT_TOKEN, CLOUDFLARE_API_TOKEN, CF_SUBDOMAIN
   python3 scripts/setup.py
 """
-import os, re, subprocess, sys
+import os, re, subprocess, sys, json, urllib.request, urllib.error
 
 ENV_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
 WRANGLER_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "worker", "wrangler.jsonc")
@@ -178,8 +178,44 @@ def main():
     step += 1
     print()
 
-    # ── Step 6: Summary ──
-    print(f"[{step}/6] Setup complete!")
+    # ── Step 6: Create example artifacts ──
+    print(f"[{step}/6] Creating example artifacts...")
+    host = get_env("ARTIFACT_SERVER_HOST")
+    if host:
+        examples_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "examples")
+        public_html_path = os.path.join(examples_dir, "public-artifact.html")
+        private_html_path = os.path.join(examples_dir, "private-artifact.html")
+
+        if os.path.exists(public_html_path):
+            with open(public_html_path) as f:
+                html = f.read()
+            payload = json.dumps({"title": "🌐 Public Artifact Example", "html": html, "public": True}).encode()
+            req = urllib.request.Request(f"{host}/api/artifact", data=payload, headers={"Content-Type": "application/json"}, method="POST")
+            try:
+                resp = urllib.request.urlopen(req)
+                data = json.loads(resp.read())
+                print(f"   ✓ Public example created: id={data['id']}")
+            except urllib.error.HTTPError as e:
+                print(f"   ⚠ Failed to create public example: {e.code}")
+
+        if os.path.exists(private_html_path):
+            with open(private_html_path) as f:
+                html = f.read()
+            payload = json.dumps({"title": "🔒 Private Artifact Example", "html": html, "public": False}).encode()
+            req = urllib.request.Request(f"{host}/api/artifact", data=payload, headers={"Content-Type": "application/json"}, method="POST")
+            try:
+                resp = urllib.request.urlopen(req)
+                data = json.loads(resp.read())
+                print(f"   ✓ Private example created: id={data['id']}")
+            except urllib.error.HTTPError as e:
+                print(f"   ⚠ Failed to create private example: {e.code}")
+    else:
+        print("   ⚠ No host URL — skip creating examples")
+    step += 1
+    print()
+
+    # ── Step 7: Summary ──
+    print(f"[{step}/7] Setup complete!")
     print()
     print("   Next steps:")
     print()
