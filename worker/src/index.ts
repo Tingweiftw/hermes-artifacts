@@ -174,7 +174,7 @@ async function serveGallery(env: Env): Promise<Response> {
 	return htmlResponse(`<!DOCTYPE html>
 <html><head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Artifacts</title>
+<title>Gallery</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -200,7 +200,7 @@ h1{font-size:20px;margin-bottom:4px;color:var(--tg-theme-text-color,#fff)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .error{color:#dc2626;padding:40px;text-align:center}
 </style></head><body>
-<h1>Artifacts</h1>
+<h1>Gallery</h1>
 <div id="gallery">
 <div id="list"></div>
 <div class="empty" id="empty">No artifacts yet.</div>
