@@ -215,6 +215,7 @@ var empty = document.getElementById('empty');
 if(items.length===0){empty.style.display='block';return}
 
 function goBack(){location.href='/artifacts/all'}
+window.goBack=goBack;
 function show(id){
 	var url = '/api/artifact/'+id+'/content';
 	if(tg&&tg.initData){
