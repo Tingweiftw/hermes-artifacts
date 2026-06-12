@@ -190,7 +190,7 @@ h1{font-size:20px;margin-bottom:4px;color:var(--tg-theme-text-color,#fff)}
 .copy-btn{flex-shrink:0;width:32px;height:32px;border:none;border-radius:8px;background:transparent;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-left:8px;transition:background .15s}
 .copy-btn:hover{background:var(--tg-theme-section-separator-color,#2a2a3e)}
 .copy-btn:active{opacity:.7}
-.copy-btn-disabled{opacity:.3;cursor:default}
+.copy-btn-disabled{opacity:.7;cursor:default}
 .copy-btn-disabled:hover{background:transparent}
 .badge{font-size:10px;padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:middle}
 .badge-pub{background:#16a34a20;color:#4ade80;border:1px solid #16a34a40}
@@ -240,7 +240,7 @@ for(var i=0;i<items.length;i++){
 	var c=items[i];
 	var card=document.createElement('div');card.className='card';
 	var urlBase = window.location.origin;
-	card.innerHTML='<div class="card-row"><div class="card-left"><div class="card-title">'+c.title+' <span class="badge badge-'+(c.pub?'pub':'priv')+'">'+(c.pub?'public':'private')+'</span></div><div class="card-meta">'+c.age+'</div></div><button class="copy-btn'+(c.pub?'':' copy-btn-disabled')+'" data-url="'+(c.pub?urlBase+'/api/artifact/'+c.id:'')+'">'+(c.pub?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>')+'</button></div>';
+	card.innerHTML='<div class="card-row"><div class="card-left"><div class="card-title">'+c.title+' <span class="badge badge-'+(c.pub?'pub':'priv')+'">'+(c.pub?'public':'private')+'</span></div><div class="card-meta">'+c.age+'</div></div><button class="copy-btn'+(c.pub?'':' copy-btn-disabled')+'" data-url="'+(c.pub?urlBase+'/api/artifact/'+c.id:'')+'">'+(c.pub?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>')+'</button></div>';
 	card.addEventListener('click',function(i){return function(){show(items[i].id)}}(i));
 	list.appendChild(card);
 }
