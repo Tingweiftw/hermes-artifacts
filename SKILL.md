@@ -95,6 +95,7 @@ This does everything:
 3. Deploys the Worker to `https://artifact-server.<your-subdomain>.workers.dev`
 4. Sets `TELEGRAM_BOT_TOKEN` as a Worker secret
 5. Writes `ARTIFACT_SERVER_HOST` to `.env`
+6. Creates example artifacts from `examples/` (1 public, 1 private)
 
 ### Step 3: Configure BotFather
 
@@ -111,42 +112,53 @@ After setup completes, open @BotFather:
 
 ## Daily Usage (Sending Artifacts)
 
-### Quick: Send an HTML file
+### From the agent (primary flow)
+
+The agent does **Post + Send button** in one sequence. After creating the artifact, the agent **always** sends a **🔗 View** inline button to the current chat — creating an artifact without the View button is like building a house without giving anyone the address.
 
 ```bash
-python3 scripts/post-artifact.py /tmp/my-chart.html "Q4 Dashboard" --public
-# Returns: abc123def456
-
-python3 scripts/send-view-button.py abc123def456 "Q4 Dashboard" -1001234567890
-# Sends: 📦 Q4 Dashboard  [🔗 View]
-```
-
-### From the agent (Hermes/Claude/any bot)
-
-The agent can do both steps in one command. The script handles the POST, reads the ID, and sends the button:
-
-```bash
-python3 scripts/send-artifact.py /tmp/page.html "My Title" -1001234567890 [thread_id] [--public]
-```
-
-Or the agent can call the Worker directly:
-
-```bash
-# Step 1: POST HTML → get ID
-ID=$(python3 scripts/post-artifact.py /tmp/html-file.html "Title" --public)
+# Step 1: POST HTML to Worker → get ID
+source .env
+ID=$(curl -s -X POST "${ARTIFACT_SERVER_HOST}/api/artifact" \
+  -H "Content-Type: application/json" \
+  -d "$(jq -n --arg html "$(cat /tmp/artifact.html)" --arg title "My Title" '{html: $html, title: $title, public: true}')" \
+  | jq -r '.id')
 
 # Step 2: Send View button to current chat
-source .env
-python3 scripts/send-view-button.py "$ID" "Title" -1001234567890 1
+curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+  -d "chat_id=${CHAT_ID}" \
+  -d "text=📦 <b>My Title</b>" \
+  -d "parse_mode=HTML" \
+  -d 'reply_markup={"inline_keyboard":[[{"text":"🔗 View","url":"'"${ARTIFACT_SERVER_HOST}"'/api/artifact/'"${ID}"'"}]]}'
+```
+
+### Quick: Using the helper scripts
+
+```bash
+# Post + send in one command
+python3 scripts/send-artifact.py /tmp/my-chart.html "Q4 Dashboard" CHAT_ID [--public]
+
+# Or two-step:
+python3 scripts/post-artifact.py /tmp/my-chart.html "Q4 Dashboard"
+# Returns: abc123def456
+
+python3 scripts/send-view-button.py abc123def456 "Q4 Dashboard" CHAT_ID
 ```
 
 ### Flags
 
 | Flag | Effect |
 |------|--------|
-| `--public` | Artifact opens in any browser (default for agent usage) |
+| `--public` | Artifact opens in any browser |
 | *(no flag)* | Private — requires Mini App auth to view |
 | `--web-app` | Use `web_app` button type (DMs only; opens as Mini App panel) |
+
+### Agent Flow Rule
+
+When the agent creates an artifact, the final delivery must include an inline keyboard button with the artifact URL. The sequence is always:
+1. Generate HTML (chart, diagram, table, tool output)
+2. POST HTML to Worker API
+3. Send message to current chat with **🔗 View** button
 
 ## Worker API Reference
 
@@ -168,6 +180,9 @@ hermes-artifacts/
 ├── .gitignore
 ├── README.md              ← Full docs
 ├── SKILL.md               ← Hermes skill definition (this file)
+├── examples/
+│   ├── public-artifact.html  ← Sample public artifact
+│   └── private-artifact.html ← Sample private artifact
 ├── scripts/
 │   ├── setup.py           ← One-command deploy (KV + Worker + secrets)
 │   ├── post-artifact.py   ← POST HTML to Worker → returns ID
